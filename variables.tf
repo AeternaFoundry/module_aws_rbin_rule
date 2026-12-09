@@ -21,6 +21,10 @@ Optional:
     - resource_tags (block):
         - resource_tag_key (required)
         - resource_tag_value (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -47,6 +51,11 @@ EOT
       resource_tag_key   = string
       resource_tag_value = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
